@@ -49,7 +49,7 @@ export default function Header() {
             aria-label="AXICON Ltd - Home"
           >
             <img
-              src="/axicon/logo.png"
+              src="/logo.png"
               alt="AXICON Ltd"
               className="h-20 w-auto"
               width="120"
