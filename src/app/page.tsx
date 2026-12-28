@@ -37,6 +37,15 @@ const stats = [
   { value: "98%", label: "Client Retention" },
 ];
 
+const countries = [
+  { name: "Indonesia", code: "id" },
+  { name: "Malaysia", code: "my" },
+  { name: "Philippines", code: "ph" },
+  { name: "Singapore", code: "sg" },
+  { name: "Thailand", code: "th" },
+  { name: "Vietnam", code: "vn" },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -46,7 +55,7 @@ export default function HomePage() {
       >
         {/* Photo slideshow background */}
         <div className="absolute inset-0" aria-hidden="true">
-         <div className="hero-slideshow__layer" style={{ backgroundImage: "url('/images/hero/refinery.jpg')", ["--i" as string]: 0 }} />
+          <div className="hero-slideshow__layer" style={{ backgroundImage: "url('/images/hero/refinery.jpg')", ["--i" as string]: 0 }} />
           <div className="hero-slideshow__layer" style={{ backgroundImage: "url('/images/hero/engineer.jpg')", ["--i" as string]: 1 }} />
           <div className="hero-slideshow__layer" style={{ backgroundImage: "url('/images/hero/industry.jpg')", ["--i" as string]: 2 }} />
           <div className="hero-slideshow__layer" style={{ backgroundImage: "url('/images/hero/construction.jpg')", ["--i" as string]: 3 }} />
@@ -110,6 +119,38 @@ export default function HomePage() {
                 <div className="text-sm font-medium text-brand-secondary uppercase tracking-wider">
                   {stat.label}
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-brand-surface border-t border-brand-border" aria-labelledby="regions-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 id="regions-heading" className="text-2xl sm:text-3xl font-bold text-brand-primary">
+              Where We Operate
+            </h2>
+            <p className="mt-2 text-base text-brand-secondary">
+              On-site technical inspection and engineering consultancy across Southeast Asia.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {countries.map((country) => (
+              <div
+                key={country.name}
+                className="rounded-xl bg-white border border-brand-border px-4 py-5 flex flex-col items-center justify-center gap-2 shadow-sm"
+              >
+                <img
+                  src={`https://flagcdn.com/w40/${country.code}.png`}
+                  srcSet={`https://flagcdn.com/w80/${country.code}.png 2x`}
+                  alt={`${country.name} flag`}
+                  width="28"
+                  height="20"
+                  className="h-5 w-7 object-cover rounded-[2px] border border-brand-border"
+                  loading="lazy"
+                />
+                <p className="font-semibold text-brand-primary text-sm sm:text-base">{country.name}</p>
               </div>
             ))}
           </div>
